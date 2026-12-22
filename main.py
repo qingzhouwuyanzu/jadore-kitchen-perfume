@@ -11,8 +11,12 @@ Patch test on inner elbow and wait 24 hours; do not wear if redness or itching a
 
 
 def main():
+    """Write the J'adore-inspired kitchen perfumery recipe to /output/entry.txt."""
     assert 1 <= len(ENTRY) <= 900, len(ENTRY)
     assert ENTRY.strip()
+    # Guard the safety/process notes so a future edit cannot drop them silently.
+    for required in ("Base:", "Heart:", "Top:", "Macerate", "Patch test"):
+        assert required in ENTRY, f"missing required section: {required}"
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(ENTRY)
